@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Suarez\StatamicUtmParameters\Tests;
 
 use Statamic\Testing\AddonTestCase;

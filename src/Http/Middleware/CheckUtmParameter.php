@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 namespace Suarez\StatamicUtmParameters\Http\Middleware;
 
 use Closure;
@@ -10,12 +13,9 @@ class CheckUtmParameter
     /**
      * Handle an incoming request.
      *
-     * @param \Illuminate\Http\Request $request
-     * @param \Closure                 $next
-     *
-     * @return mixed
+     * @param  Closure(Request): mixed  $next
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): mixed
     {
         if ($this->shouldAcceptUtmParameter($request)) {
             UtmParameter::boot($request);
@@ -25,13 +25,9 @@ class CheckUtmParameter
     }
 
     /**
-     * Determines whether the given request/response pair should accept UTM-Parameters.
-     *
-     * @param \Illuminate\Http\Request  $request
-     *
-     * @return bool
+     * Determine whether the given request should accept UTM parameters.
      */
-    protected function shouldAcceptUtmParameter(Request $request)
+    protected function shouldAcceptUtmParameter(Request $request): bool
     {
         return $request->isMethod('GET');
     }
