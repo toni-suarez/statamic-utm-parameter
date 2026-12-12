@@ -2,7 +2,7 @@
 
 Here is a look at what has changed across releases of **Statamic UTM-Parameters** over time.
 
-## [Unreleased]
+## [5.1.0] - 2026-12-12
 
 ### Fixed
 - Fixed the `UtmParameter` facade alias namespace in `composer.json` (`Suarez\StatamicUtmParameters\Facades\UtmParameter`).
