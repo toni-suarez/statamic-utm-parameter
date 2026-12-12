@@ -2,6 +2,15 @@
     "name": "suarez/statamic-utm-parameter",
     "description": "A helper to store and handle UTM parameters on Statamic websites",
     "homepage": "https://github.com/toni-suarez/statamic-utm-parameter",
+    "license": "MIT",
+    "keywords": [
+        "php",
+        "laravel",
+        "statamic",
+        "utm-parameter",
+        "social-media",
+        "utm"
+    ],
     "authors": [
         {
             "name": "Toni Suarez",
@@ -23,16 +32,19 @@
         }
     },
     "require": {
+        "php": "^8.2",
         "statamic/cms": "^5.0"
     },
     "require-dev": {
-        "orchestra/testbench": "^9.0",
-        "friendsofphp/php-cs-fixer": "^3.0"
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "orchestra/testbench": "^9.0|^10.0",
+        "phpunit/phpunit": "^10.5|^11.5.3"
     },
     "config": {
         "allow-plugins": {
             "pixelfear/composer-dist-plugin": true
-        }
+        },
+        "sort-packages": true
     },
     "extra": {
         "statamic": {
@@ -44,7 +56,7 @@
                 "Suarez\\StatamicUtmParameters\\ServiceProvider"
             ],
             "aliases": {
-                "UtmParameter": "Suarez\\UtmParameter\\Facades\\UtmParameter"
+                "UtmParameter": "Suarez\\StatamicUtmParameters\\Facades\\UtmParameter"
             }
         }
     },

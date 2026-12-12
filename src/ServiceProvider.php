@@ -1,27 +1,31 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Suarez\StatamicUtmParameters;
 
 use Illuminate\Foundation\AliasLoader;
 use Statamic\Providers\AddonServiceProvider;
-use Suarez\StatamicUtmParameters\UtmParameter;
+use Suarez\StatamicUtmParameters\Facades\UtmParameter as UtmParameterFacade;
 use Suarez\StatamicUtmParameters\Http\Middleware\CheckUtmParameter;
+use Suarez\StatamicUtmParameters\Tags\Utm;
 
 class ServiceProvider extends AddonServiceProvider
 {
     protected $middlewareGroups = [
         'web' => [
-            CheckUtmParameter::class
+            CheckUtmParameter::class,
         ],
     ];
 
     protected $tags = [
-        \Suarez\StatamicUtmParameters\Tags\Utm::class
+        Utm::class,
     ];
 
-    public function bootAddon()
+    public function bootAddon(): void
     {
-        $this->app->singleton(UtmParameter::class, fn () => new UtmParameter());
-        AliasLoader::getInstance()->alias('UtmParameter', \Suarez\StatamicUtmParameters\Facades\UtmParameter::class);
+        $this->app->scoped(UtmParameter::class, fn (): UtmParameter => new UtmParameter);
+
+        AliasLoader::getInstance()->alias('UtmParameter', UtmParameterFacade::class);
     }
 }
